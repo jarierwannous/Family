@@ -1,0 +1,40 @@
+name: Sync Sukano puzzle archive
+
+on:
+  schedule:
+    - cron: '17 2,14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sukano-archive.yml'
+      - 'sukano-pocket/sync_archive.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sukano-archive
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch public dates and scores
+        run: python3 sukano-pocket/sync_archive.py
+      - name: Commit only the updated metadata file
+        run: |
+          if git diff --quiet -- sukano-pocket/puzzles.json; then
+            echo "Archive is already current"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- sukano-pocket/puzzles.json
+          git commit -m "Update Sukano puzzle archive"
+          git push origin HEAD:main
