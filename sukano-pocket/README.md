@@ -1,6 +1,6 @@
-# Sukano Pocket v1.5
+# Sukano Pocket v1.5.1
 
-Unofficial, non-commercial mobile puzzle interface. Open the hosted index page, then use your browser's Install app or Add to Home Screen option. The app shell and embedded puzzle work offline; other puzzle image caching depends on browser and source availability. Progress is local to the browser. 
+Unofficial, non-commercial mobile puzzle interface. Open the hosted index page, then use your browser's Install app or Add to Home Screen option. The app shell and embedded puzzle work offline; other puzzle image caching depends on browser and source availability. Progress is local to the browser. Large touch controls are the default, with compensation for mobile browser viewport scaling and an alternative layout when height is limited. The game can be played directly in a regular browser without fullscreen. 
 
 Includes movable number entry, candidates, highlighting, Clean Up with recursive singles, zoom, undo/redo and automatic completion checking. For other puzzles, confirm the Sukano clues in Settings if the automatic reader cannot retrieve them. A Sudoku-only grid is not declared solved. The archive includes verified dates, puzzle identifiers and official difficulty scores. Use the score range and sort controls to browse; dates outside the indexed archive use estimated IDs, so use exact original puzzle links when necessary.
 

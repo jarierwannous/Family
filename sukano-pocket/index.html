@@ -8,48 +8,6 @@
 
 #completionStatus{position:absolute;z-index:5;top:8px;left:8px;max-width:calc(100% - 180px);font-size:12px;font-weight:700;line-height:1.3;white-space:normal;min-height:36px;padding:7px 10px;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:11px;background:var(--surface);color:var(--text)}#completionStatus[hidden]{display:none}#completionStatus[data-result=correct]{background:#d6f1e4;color:#125a39}#completionStatus[data-result=incorrect]{background:#fbe2dc;color:#952c20}#completionStatus[data-result=unverified]{background:#fff0c6;color:#805000}#completion h2{margin-bottom:5px}#completion[data-result=correct] h2{color:#16815a}#completion[data-result=incorrect] h2{color:#c04439}#completion .resultActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#completion .resultActions button{flex:1}#cluePreview{display:block;width:min(100%,360px);margin:8px auto;border:1px solid var(--line);border-radius:6px}#clueFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}#clueFields label{display:flex;flex-direction:column;gap:3px;font-size:12px}#clueFields input{min-width:0;width:100%;font-size:14px;padding:8px}#clueError{color:var(--muted);font-size:13px}#clueEditor .inside{max-height:85dvh;overflow-y:auto}#clueEditor button{white-space:normal}#clueEditor .field{flex-wrap:wrap}#clueEditor input[type=file]{max-width:100%}
 
-/* Mobile control sizes: keep the original compact option, with comfortable touch targets by default. */
-:root{--pad-width:208px;--digit-height:56px;--digit-font:25px;--pad-top-height:36px;--pad-action-height:42px;--pad-small-font:13px;--tool-height:54px;--tool-font:11px;--tool-icon:24px;--zoom-size:44px;--rail-width:72px}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body[data-control-size=compact]{--pad-width:156px;--digit-height:42px;--digit-font:22px;--pad-top-height:26px;--pad-action-height:34px;--pad-small-font:11px;--tool-height:49px;--tool-font:10px;--tool-icon:22px;--zoom-size:34px;--rail-width:64px}
-body[data-control-size=large]{--pad-width:244px;--digit-height:64px;--digit-font:29px;--pad-top-height:40px;--pad-action-height:46px;--pad-small-font:14px;--tool-height:60px;--tool-font:13px;--tool-icon:27px;--zoom-size:48px;--rail-width:82px}
-#pad{width:min(var(--pad-width),calc(100% - 8px))}
-.padtop{height:var(--pad-top-height)}
-.padtop span{font-size:var(--pad-small-font)}
-.padtop button{min-height:var(--pad-top-height);width:var(--pad-top-height);flex:none}
-.digits button{min-height:var(--digit-height);font-size:var(--digit-font)}
-.padbottom button{min-height:var(--pad-action-height);font-size:var(--pad-small-font)}
-.tool{min-height:var(--tool-height);font-size:var(--tool-font);line-height:1.15;text-align:center;min-width:0}
-.tool .ico,#findTool .ico{width:var(--tool-icon);height:var(--tool-icon)}
-.zoom button{width:var(--zoom-size);min-height:var(--zoom-size)}
-.zoom #fit{width:calc(var(--zoom-size) + 10px);font-size:12px}
-body:not([data-control-size=compact]) .iconBtn{width:46px;min-height:46px}
-body:not([data-control-size=compact]) #findPanel{width:min(420px,calc(100% - 12px))}
-body:not([data-control-size=compact]) .findDigits button{min-height:48px;font-size:20px}
-body[data-control-size=large] .findDigits button{min-height:54px;font-size:23px}
-body:not([data-control-size=compact]) .findHead button{min-height:40px}
-@media(orientation:portrait) and (max-width:400px){body:not([data-control-size=compact]) .tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}}
-@media(orientation:portrait) and (max-width:600px){body[data-control-size=large] .tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}}
-@media(orientation:portrait) and (max-width:360px){body:not([data-control-size=compact]) .findDigits{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(orientation:landscape) and (max-height:600px){
- #app{grid-template-columns:minmax(0,1fr) var(--rail-width)}
- footer{width:var(--rail-width)}
- .tools{grid-template-columns:1fr;min-height:0;overflow:auto;touch-action:pan-y}
- .tool{min-height:40px;font-size:10px;gap:2px}
- .tool .ico,#findTool .ico{width:20px;height:20px}
- body[data-control-size=compact] .tool{min-height:34px;font-size:9px}
- body[data-control-size=large] .tool{min-height:46px;font-size:11px}
- body.focus #app{grid-template-columns:minmax(0,1fr)}
- body:not([data-control-size=compact]) .iconBtn{min-height:43px}
-}
-@media(orientation:landscape) and (max-height:360px){
- #pad{--digit-height:44px;--pad-top-height:29px;--pad-action-height:34px}
-}
-@media(orientation:landscape) and (max-height:290px){
- #pad{--digit-height:36px;--pad-top-height:26px;--pad-action-height:28px}
-}
-
-
 .puzzleInfo{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap;overflow:hidden}
 .title #puzzleScore{display:inline;color:var(--accent);font-size:13px;font-weight:750;flex:none;white-space:nowrap}
 .title #puzzleMeta{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -58,6 +16,94 @@ body:not([data-control-size=compact]) .findHead button{min-height:40px}
 #archiveMore{width:100%;margin-top:5px}
 #archiveMore[hidden]{display:none}
 @media(max-width:350px){.title #puzzleScore{font-size:12px}.puzzleInfo{gap:4px}}
+
+/* Size touch controls against the visible display, not a possibly zoomed-out
+   browser layout viewport. Fullscreen is never needed for large controls. */
+:root{--ui-scale:1;--u:calc(1px * var(--ui-scale));--visible-height:100dvh;
+ --pad-width:calc(258 * var(--u));--digit-height:calc(66 * var(--u));--digit-font:calc(30 * var(--u));
+ --pad-top-height:calc(40 * var(--u));--pad-action-height:calc(48 * var(--u));--pad-small-font:calc(15 * var(--u));
+ --tool-height:calc(62 * var(--u));--tool-font:calc(13 * var(--u));--tool-icon:calc(28 * var(--u));--zoom-size:calc(48 * var(--u));--rail-width:calc(156 * var(--u))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:calc(16 * var(--u))}
+body[data-control-size=normal]{--pad-width:calc(218 * var(--u));--digit-height:calc(57 * var(--u));--digit-font:calc(26 * var(--u));--pad-top-height:calc(36 * var(--u));--pad-action-height:calc(43 * var(--u));--pad-small-font:calc(13 * var(--u));--tool-height:calc(56 * var(--u));--tool-font:calc(12 * var(--u));--tool-icon:calc(25 * var(--u));--zoom-size:calc(44 * var(--u));--rail-width:calc(144 * var(--u))}
+body[data-control-size=compact]{--pad-width:calc(156 * var(--u));--digit-height:calc(42 * var(--u));--digit-font:calc(22 * var(--u));--pad-top-height:calc(28 * var(--u));--pad-action-height:calc(34 * var(--u));--pad-small-font:calc(11 * var(--u));--tool-height:calc(49 * var(--u));--tool-font:calc(10 * var(--u));--tool-icon:calc(22 * var(--u));--zoom-size:calc(36 * var(--u));--rail-width:calc(126 * var(--u))}
+#app{height:var(--visible-height);display:flex;flex-direction:column;overflow:hidden}
+header{height:auto;width:100%;gap:calc(5 * var(--u));padding:calc(4 * var(--u)) calc(6 * var(--u));flex:none}
+header .title strong{font-size:calc(16 * var(--u))}
+.title #puzzleScore{font-size:calc(14 * var(--u))}
+.title #puzzleMeta{font-size:calc(11 * var(--u))}
+.puzzleInfo{gap:calc(5 * var(--u))}
+button{min-height:calc(48 * var(--u));padding:calc(7 * var(--u)) calc(10 * var(--u));border-radius:calc(11 * var(--u))}
+svg.ico{width:calc(24 * var(--u));height:calc(24 * var(--u))}
+.iconBtn{width:calc(48 * var(--u));min-height:calc(48 * var(--u));flex:none;padding:0}
+.archiveBtn{font-size:calc(14 * var(--u));gap:calc(5 * var(--u));white-space:nowrap;flex:none}
+.archiveBtn .ico{width:calc(21 * var(--u));height:calc(21 * var(--u))}
+#viewport{height:auto;flex:1;min-width:0;min-height:0}
+#pad{width:min(var(--pad-width),calc(100% - 8px));padding:calc(6 * var(--u));border-radius:calc(15 * var(--u));max-height:calc(100% - 8px);overflow:auto}
+.padtop{height:var(--pad-top-height);gap:calc(3 * var(--u));padding-left:calc(4 * var(--u))}
+.padtop span{font-size:var(--pad-small-font)}
+.padtop button{min-height:var(--pad-top-height);width:var(--pad-top-height);font-size:calc(23 * var(--u));flex:none;padding:0}
+.digits{gap:calc(4 * var(--u))}
+.digits button{min-height:var(--digit-height);font-size:var(--digit-font);padding:0}
+.padbottom{gap:calc(4 * var(--u));margin-top:calc(4 * var(--u))}
+.padbottom button{min-height:var(--pad-action-height);font-size:var(--pad-small-font);padding:0}
+footer{width:auto;height:auto;min-height:0;flex:none;border-left:0;border-top:1px solid var(--line);justify-content:flex-start;padding:calc(4 * var(--u));gap:calc(2 * var(--u))}
+.tools{grid-template-columns:repeat(8,minmax(0,1fr));gap:calc(3 * var(--u));overflow:visible}
+.tool{min-height:var(--tool-height);font-size:var(--tool-font);line-height:1.15;text-align:center;min-width:0;gap:calc(3 * var(--u));padding:calc(3 * var(--u)) 0}
+.tool .ico,#findTool .ico{width:var(--tool-icon);height:var(--tool-icon)}
+.footline{display:flex;font-size:calc(10 * var(--u));padding:calc(1 * var(--u)) calc(5 * var(--u))}
+.zoom{gap:calc(3 * var(--u));padding:calc(3 * var(--u));top:calc(7 * var(--u));right:calc(7 * var(--u))}
+.zoom button{width:var(--zoom-size);min-height:var(--zoom-size);font-size:calc(23 * var(--u));padding:0}
+.zoom #fit{width:calc(var(--zoom-size) + 10 * var(--u));font-size:calc(13 * var(--u))}
+#tip{font-size:calc(12 * var(--u));padding:calc(5 * var(--u)) calc(10 * var(--u));max-width:95%;white-space:normal;text-align:center;bottom:calc(7 * var(--u));left:50%;transform:translateX(-50%)}
+#focusExit{top:calc(7 * var(--u));left:calc(7 * var(--u))}
+#findPanel{left:50%;right:auto;transform:translateX(-50%);width:min(calc(435 * var(--u)),calc(100% - 12px));padding:calc(9 * var(--u));bottom:calc(7 * var(--u))}
+.findHead{font-size:calc(15 * var(--u));gap:calc(6 * var(--u));margin-bottom:calc(6 * var(--u))}
+.findHead button{min-height:calc(44 * var(--u));font-size:calc(14 * var(--u))}
+.findDigits{gap:calc(4 * var(--u))}
+.findDigits button{min-height:calc(54 * var(--u));font-size:calc(23 * var(--u));padding:0}
+#findStatus{font-size:calc(12 * var(--u))}
+#completionStatus{font-size:calc(12 * var(--u));max-width:calc(100% - 180 * var(--u));min-height:calc(40 * var(--u));padding:calc(6 * var(--u));top:calc(7 * var(--u));left:calc(7 * var(--u))}
+#toast{font-size:calc(14 * var(--u));bottom:calc(95 * var(--u) + env(safe-area-inset-bottom))}
+#loading>div{max-width:calc(330 * var(--u));padding:calc(16 * var(--u));font-size:calc(14 * var(--u))}
+dialog{width:min(94vw,calc(480 * var(--u)));max-height:calc(var(--visible-height) * .88);border-radius:calc(18 * var(--u))}
+dialog .inside{padding:calc(16 * var(--u));max-height:calc(var(--visible-height) * .84)}
+dialog h2{font-size:calc(21 * var(--u))}
+dialog p,.setting,.field input,.field select,dialog label{font-size:calc(14 * var(--u))}
+.setting{gap:calc(9 * var(--u));padding:calc(10 * var(--u)) 0}
+.setting select{max-width:calc(170 * var(--u));padding:calc(8 * var(--u));font-size:calc(14 * var(--u))}
+.setting input[type=checkbox]{width:calc(22 * var(--u));height:calc(22 * var(--u))}
+.field{gap:calc(6 * var(--u))}
+.field input,.field select{min-height:calc(46 * var(--u));padding:calc(8 * var(--u))}
+.puzzleItem{min-height:calc(54 * var(--u))}
+.puzzleItem small,.puzzleItem em,.archiveSync small{font-size:calc(12 * var(--u))}
+.swatches{gap:calc(5 * var(--u))}
+.swatches button{width:calc(27 * var(--u));min-height:calc(27 * var(--u))}
+#clueFields label{font-size:calc(12 * var(--u))}
+#clueFields input{font-size:calc(14 * var(--u));padding:calc(8 * var(--u))}
+#clueError{font-size:calc(13 * var(--u))}
+body[data-layout=phone] .tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-layout=phone][data-control-size=compact] .tools{grid-template-columns:repeat(8,minmax(0,1fr))}
+body[data-layout=phone][data-narrow=true] .archiveBtn span{display:none}
+body[data-layout=phone][data-narrow=true] .archiveBtn{width:calc(48 * var(--u));justify-content:center;padding:0}
+body[data-layout=phone] .findDigits{grid-template-columns:repeat(5,minmax(0,1fr))}
+body[data-layout=wide-short] #app{display:grid;grid-template-columns:minmax(0,1fr) var(--rail-width);grid-template-rows:auto minmax(0,1fr)}
+body[data-layout=wide-short] header{grid-column:1/-1}
+body[data-layout=wide-short] #viewport{grid-column:1;grid-row:2;height:auto}
+body[data-layout=wide-short] footer{grid-column:2;grid-row:2;width:var(--rail-width);border-top:0;border-left:1px solid var(--line);min-height:0;justify-content:center}
+body[data-layout=wide-short] .tools{grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;min-height:0;touch-action:pan-y}
+body[data-layout=wide-short] .footline{display:none}
+body[data-layout=wide-short].focus #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body[data-layout=wide-short].focus #viewport{grid-column:1;grid-row:1;height:100%}
+body[data-layout=wide-short] #findPanel{left:auto;right:calc(7 * var(--u));transform:none;width:min(calc(480 * var(--u)),calc(100% - 14px))}
+body[data-pad-layout=short] #pad,body[data-pad-layout=tiny] #pad{width:min(calc(345 * var(--u)),calc(100% - 8px))}
+body[data-pad-layout=short] .digits,body[data-pad-layout=tiny] .digits{grid-template-columns:repeat(5,minmax(0,1fr))}
+body[data-pad-layout=tiny] #pad{--digit-height:calc(50 * var(--u));--pad-top-height:calc(33 * var(--u));--pad-action-height:calc(38 * var(--u))}
+body[data-pad-layout=tiny] #findPanel{max-height:calc(100% - 12px);overflow:auto}
+body[data-control-size=compact] #findPanel .findDigits button{min-height:calc(44 * var(--u));font-size:calc(18 * var(--u))}
+body[data-narrow=true] .title #puzzleMeta{display:none}
+body[data-narrow=true] .footline a{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.png">
 </head>
@@ -69,7 +115,7 @@ body:not([data-control-size=compact]) .findHead button{min-height:40px}
 <footer><div class="tools"><button class="tool active" data-mode="number"><svg class="ico"><use href="#i-number"/></svg>Number</button><button class="tool" data-mode="notes"><svg class="ico"><use href="#i-notes"/></svg>Notes</button><button class="tool" data-mode="erase"><svg class="ico"><use href="#i-erase"/></svg>Erase</button><button class="tool" data-mode="pan"><svg class="ico"><use href="#i-pan"/></svg>Move</button><button class="tool" id="findTool" title="Highlight a number in values and candidates" aria-label="Highlight a number" aria-expanded="false"><svg class="ico"><use href="#i-find"/></svg><span id="findLabel">Highlight</span></button><button class="tool" id="cleanup" title="Fill candidates, remove conflicts and confirm single candidates" aria-label="Clean Up"><svg class="ico"><use href="#i-clean"/></svg>Clean Up</button><button class="tool" id="undo"><svg class="ico"><use href="#i-undo"/></svg>Undo</button><button class="tool" id="redo"><svg class="ico"><use href="#i-redo"/></svg>Redo</button></div><div class="footline"><span id="saveStatus">Saved on this device</span><a href="https://sukano-puzzles.com" target="_blank" rel="noopener">Original: Sukano · CC BY-NC-SA</a></div></footer>
 </div>
 <dialog id="archive"><div class="inside"><div class="dialoghead"><h2>Puzzle library</h2><button data-close="archive" aria-label="Close">×</button></div><button class="primary" id="today" style="width:100%">Open latest puzzle</button><div class="archiveSync"><small id="archiveStatus" role="status">Loading archive…</small><button id="refreshArchive" class="primary">Refresh</button></div><p>Browse by date or score. Dates not yet indexed use an estimated puzzle ID; you can also paste the original puzzle link. Scores are shown as published by Sukano.</p><label for="dateInput">Choose a date</label><div class="field"><input type="date" id="dateInput" min="2011-05-03"><button id="openDate">Open</button></div><label for="importInput">Puzzle number or Sukano link</label><div class="field"><input id="importInput" placeholder="5878 or https://…" autocapitalize="off" autocomplete="off"><button id="openImport">Open</button></div><label for="filter">Library</label><div class="field"><select id="filter"><option value="recent">Sukano archive</option><option value="saved">My saved puzzles</option></select><select id="difficulty"><option value="all">All scores</option><option value="easy">Below 300</option><option value="medium">300–799</option><option value="hard">800+</option></select></div><label for="archiveSort">Sort by</label><div class="field"><select id="archiveSort"><option value="date">Newest first</option><option value="low">Score: low to high</option><option value="high">Score: high to low</option></select></div><div class="archiveList" id="archiveList"></div><button id="archiveMore" class="primary" hidden>Show more puzzles</button><p><a href="https://sukano-puzzles.com/puzzles/lists" target="_blank" rel="noopener">Open the full original archive ↗</a></p><label for="fileImport">Or import a saved puzzle image</label><div class="field"><input id="fileImport" type="file" accept="image/*"></div><p>Use the original square Sukano print image so that the number grid aligns correctly.</p></div></dialog>
-<dialog id="settings"><div class="inside"><div class="dialoghead"><h2>Settings</h2><button data-close="settings" aria-label="Close">×</button></div><div class="setting"><span>Number colour</span><div class="swatches" id="swatches"></div></div><div class="setting"><label for="theme">Appearance</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting"><label for="padStyle">Number pad</label><select id="padStyle"><option value="floating">Near tapped cell</option><option value="remember">Remember my position</option></select></div><div class="setting"><label for="controlSize">Control size</label><select id="controlSize"><option value="compact">Compact</option><option value="normal">Comfortable</option><option value="large">Large</option></select></div><div class="setting"><label for="autoClose">Close pad after number</label><input type="checkbox" id="autoClose"></div><div class="setting"><label for="hint">Show gesture hint</label><input type="checkbox" id="hint"></div><div class="setting"><button class="primary" id="fullscreen">Browser full screen</button><button id="clearAll" class="danger">Reset this puzzle</button></div><div class="setting"><span>Solution checking</span><button id="editClues">Sukano clues</button></div><p><a id="originalLink" href="https://sukano-puzzles.com" target="_blank" rel="noopener">Original puzzle ↗</a> · <a id="solutionLink" href="https://sukano-puzzles.com" target="_blank" rel="noopener">Original solution ↗</a></p><p>Unofficial non-commercial interface. Original puzzles © <a href="https://sukano-puzzles.com">sukano-puzzles.com</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>. Mobile interface adaptation distributed under the same licence. The original puzzle remains unchanged; your marks are a separate layer.</p><p>Saving is local to this browser. Live puzzles are loaded from Sukano, and an image fallback is included for 4 December 2026.</p></div></dialog>
+<dialog id="settings"><div class="inside"><div class="dialoghead"><h2>Settings</h2><button data-close="settings" aria-label="Close">×</button></div><div class="setting"><span>Number colour</span><div class="swatches" id="swatches"></div></div><div class="setting"><label for="theme">Appearance</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="setting"><label for="padStyle">Number pad</label><select id="padStyle"><option value="floating">Near tapped cell</option><option value="remember">Remember my position</option></select></div><div class="setting"><label for="controlSize">Control size</label><select id="controlSize"><option value="compact">Compact</option><option value="normal">Comfortable</option><option value="large">Large (recommended)</option></select></div><div class="setting"><label for="autoClose">Close pad after number</label><input type="checkbox" id="autoClose"></div><div class="setting"><label for="hint">Show gesture hint</label><input type="checkbox" id="hint"></div><div class="setting"><button class="primary" id="fullscreen">Browser full screen</button><button id="clearAll" class="danger">Reset this puzzle</button></div><div class="setting"><span>Solution checking</span><button id="editClues">Sukano clues</button></div><p><a id="originalLink" href="https://sukano-puzzles.com" target="_blank" rel="noopener">Original puzzle ↗</a> · <a id="solutionLink" href="https://sukano-puzzles.com" target="_blank" rel="noopener">Original solution ↗</a></p><p>Unofficial non-commercial interface. Original puzzles © <a href="https://sukano-puzzles.com">sukano-puzzles.com</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>. Mobile interface adaptation distributed under the same licence. The original puzzle remains unchanged; your marks are a separate layer.</p><p>Saving is local to this browser. Live puzzles are loaded from Sukano, and an image fallback is included for 4 December 2026.</p></div></dialog>
 <dialog id="completion"><div class="inside"><div class="dialoghead"><h2 id="completionTitle">Puzzle complete</h2><button data-close="completion" aria-label="Close">×</button></div><p id="completionMessage"></p><div class="resultActions"><button id="completionClues" hidden>Add / read clues</button><button class="primary" id="completionContinue">Return to puzzle</button></div></div></dialog>
 <dialog id="clueEditor"><div class="inside"><div class="dialoghead"><h2>Sukano clues</h2><button data-close="clueEditor" aria-label="Close">×</button></div><p>Enter the clues in order, left to right for rows and top to bottom for columns. Add ! before an orange single digit (e.g. !8). Black numbers represent sums of two or more cells. Every line totals 45. Clues are saved for this puzzle.</p><img id="cluePreview" alt="Current puzzle clues"><div class="field"><button id="readClues">Read clues from image</button><a id="clueImageLink" target="_blank" rel="noopener">Original print image ↗</a></div><label for="clueFile">If reading is blocked, download the original print image and choose it here:</label><input id="clueFile" type="file" accept="image/*"><p id="clueError" role="status"></p><div id="clueFields"><label>Row 1<input id="clue-rows-0" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Row 2<input id="clue-rows-1" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Row 3<input id="clue-rows-2" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Row 4<input id="clue-rows-3" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Row 5<input id="clue-rows-4" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Row 6<input id="clue-rows-5" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Row 7<input id="clue-rows-6" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Row 8<input id="clue-rows-7" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Row 9<input id="clue-rows-8" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 1<input id="clue-cols-0" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 2<input id="clue-cols-1" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 3<input id="clue-cols-2" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 4<input id="clue-cols-3" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 5<input id="clue-cols-4" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 6<input id="clue-cols-5" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 7<input id="clue-cols-6" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 8<input id="clue-cols-7" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Column 9<input id="clue-cols-8" placeholder="e.g. 33 10 !2" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div><button class="primary" id="saveClues" style="width:100%;margin-top:12px">Save and check</button></div></dialog>
 <div id="toast" hidden role="status"></div>
@@ -91,7 +137,8 @@ async function readArchive(url){const controller=new AbortController(),timer=set
 function refreshArchive(force=false){if(archiveRequest)return archiveRequest;if(!force&&Date.now()-lastArchiveAttempt<600000)return Promise.resolve(false);lastArchiveAttempt=Date.now();$('refreshArchive').disabled=true;archiveMessage='Checking for updates…';showArchiveStatus();archiveRequest=(async()=>{let updated=false;try{await readArchive(ARCHIVE_RAW+'?v='+Math.floor(Date.now()/600000));updated=true;archiveMessage='Archive synced'}catch{try{await readArchive('./puzzles.json');updated=true;archiveMessage='Archive snapshot'}catch{archiveMessage='Offline / update unavailable'}}if(updated){put('archiveMetadata',{updatedAt:archiveStamp,puzzles:archiveItems()});if(current&&!current.local){let previous=current;updatePuzzleHeading();if(previous.score!==current.score||previous.date!==current.date||previous.estimated!==current.estimated){let lib=get('library',{});if(lib[current.id]){lib[current.id]=withArchiveMetadata(lib[current.id]);put('library',lib)}}}}showArchiveStatus();if($('archive').open)renderLibrary();return updated})().finally(()=>{archiveRequest=null;$('refreshArchive').disabled=false});return archiveRequest}
 
 function get(key,fallback){try{return JSON.parse(localStorage.getItem(PREFIX+key))??fallback}catch{return fallback}}function put(key,value){try{localStorage.setItem(PREFIX+key,JSON.stringify(value));return true}catch{return false}}
-const pref=Object.assign({color:'#165eac',width:2.5,eraser:8,theme:'system',padStyle:'floating',controlSize:'normal',autoClose:true,hint:true},get('prefs',{}));
+const pref=Object.assign({color:'#165eac',width:2.5,eraser:8,theme:'system',padStyle:'floating',controlSize:'large',autoClose:true,hint:true},get('prefs',{}));
+if(pref.controlSizingVersion!==2){pref.controlSize='large';pref.controlSizingVersion=2;put('prefs',pref)}
 const palette=['#165eac','#20252b','#c04439','#16816b','#824bb5'];
 const viewport=$('viewport'),board=$('board'),paper=$('paper'),overlay=$('overlay'),pad=$('pad');let current=null,ready=false,loadToken=0,state={strokes:[],cells:{}},history=[],future=[],mode='number',highlightNumber=0,selected=null,pinned=false,padPos=get('padPosition',null),fitScale=1,scale=1,tx=0,ty=0,w=445,h=445,gridEnabled=true,pointers=new Map(),gesture=null,action=null,toastTimer;
 const clone=x=>JSON.parse(JSON.stringify(x));const keyOf=(r,c)=>r+','+c;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -156,7 +203,7 @@ function setFind(n){highlightNumber=highlightNumber===n?0:n;closeFind();render()
 function modeSet(m){closeFind();mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));if(!['number','notes'].includes(m)){selected=null;closePad()}else if(selected&&!pad.hidden)showPad();$('tip').textContent={number:'Tap a cell · choose a number',notes:'Tap a cell · toggle small candidate numbers',erase:'Tap or drag across cells to erase entries',pan:'Drag to move · pinch to zoom'}[m];render()}
 function closePad(){pad.hidden=true;pinned=false;$('pinPad').textContent='○'}
 function placePad(){if(pad.hidden||!selected)return;let vw=viewport.clientWidth,vh=viewport.clientHeight,pw=pad.offsetWidth,ph=pad.offsetHeight;let b=boxOf(selected.r,selected.c),cx=tx+(b.x+b.w/2)*scale,cy=ty+(b.y+b.h/2)*scale;let x=cx+b.w*scale/2+8,y=cy-ph/2;if(x+pw>vw-5)x=cx-b.w*scale/2-pw-8;if(x<5){x=clamp(cx-pw/2,5,vw-pw-5);y=cy+b.h*scale/2+8;if(y+ph>vh-5)y=cy-b.h*scale/2-ph-8}if((pref.padStyle==='remember'||pinned)&&padPos){x=padPos.x*vw;y=padPos.y*vh}pad.style.left=clamp(x,4,Math.max(4,vw-pw-4))+'px';pad.style.top=clamp(y,4,Math.max(4,vh-ph-4))+'px'}
-function showPad(){if(!selected)return;pad.hidden=false;placePad();renderPad()}
+function showPad(){if(!selected)return;updatePadLayout();pad.hidden=false;placePad();renderPad()}
 function renderPad(){if(!selected||pad.hidden)return;let v=state.cells[keyOf(selected.r,selected.c)]||{};$('padLabel').textContent=`R${selected.r+1} C${selected.c+1} · ${mode==='notes'?'notes':'number'}`;$('padMode').textContent=mode==='notes'?'Number':'Notes';$('digits').querySelectorAll('button').forEach(b=>{let n=+b.textContent;b.classList.toggle('on',mode==='notes'?(v.notes||[]).includes(n):v.value===n)})}
 function enter(n){if(!selected||!ready||!['number','notes'].includes(mode))return;let before=clone(state),k=keyOf(selected.r,selected.c),v=state.cells[k]||{notes:[],color:pref.color};if(n===0)delete state.cells[k];else if(mode==='notes'){let a=new Set(v.value?[]:v.notes||[]);a.has(n)?a.delete(n):a.add(n);if(a.size)state.cells[k]={notes:[...a].sort((a,b)=>a-b),color:pref.color};else delete state.cells[k]}else state.cells[k]={value:n,notes:[],color:pref.color};checkpoint(before);if(mode==='number'&&n&&pref.autoClose&&!pinned)pad.hidden=true;render()}
 function cleanCandidates(cells,color){
@@ -214,11 +261,50 @@ document.addEventListener('click',e=>{
 },true);
 for(let i=1;i<=9;i++){let b=document.createElement('button');b.textContent=i;b.onclick=()=>enter(i);$('digits').append(b)}$('clearCell').onclick=()=>enter(0);$('padMode').onclick=()=>modeSet(mode==='notes'?'number':'notes');$('closePad').onclick=()=>{closePad();selected=null;render()};$('pinPad').onclick=()=>{pinned=!pinned;$('pinPad').textContent=pinned?'●':'○';padPos={x:pad.offsetLeft/viewport.clientWidth,y:pad.offsetTop/viewport.clientHeight};put('padPosition',padPos)};let drag=null;$('padHandle').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY,l:pad.offsetLeft,t:pad.offsetTop};$('padHandle').setPointerCapture(e.pointerId)});$('padHandle').addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;pad.style.left=clamp(drag.l+e.clientX-drag.x,4,Math.max(4,viewport.clientWidth-pad.offsetWidth-4))+'px';pad.style.top=clamp(drag.t+e.clientY-drag.y,4,Math.max(4,viewport.clientHeight-pad.offsetHeight-4))+'px'});function endDrag(){if(!drag)return;drag=null;padPos={x:pad.offsetLeft/viewport.clientWidth,y:pad.offsetTop/viewport.clientHeight};put('padPosition',padPos);pref.padStyle='remember';put('prefs',pref);$('padStyle').value='remember'}$('padHandle').addEventListener('pointerup',endDrag);$('padHandle').addEventListener('pointercancel',endDrag);
 for(let i=1;i<=9;i++){let b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label','Highlight '+i);b.setAttribute('aria-pressed','false');b.onclick=()=>setFind(i);$('findDigits').append(b)}$('findTool').onclick=()=>{if(!$('findPanel').hidden){closeFind();return}closePad();$('findPanel').hidden=false;$('findTool').setAttribute('aria-expanded','true')};$('findOff').onclick=()=>setFind(0);$('findClose').onclick=closeFind;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>modeSet(b.dataset.mode));$('cleanup').onclick=cleanup;$('undo').onclick=undo;$('redo').onclick=redo;$('fit').onclick=fit;$('plus').onclick=()=>zoomAt(scale*1.35,viewport.clientWidth/2,viewport.clientHeight/2);$('minus').onclick=()=>zoomAt(scale/1.35,viewport.clientWidth/2,viewport.clientHeight/2);$('focus').onclick=()=>{closeFind();document.body.classList.add('focus');requestAnimationFrame(fit)};$('focusExit').onclick=()=>{document.body.classList.remove('focus');requestAnimationFrame(fit)};
-let resizeTimer;new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(ready)fit()},80)}).observe(viewport);
+function getControlMetrics({width,height,zoom,screenWidth,screenHeight,touch,portrait}){
+  let factor=1;
+  if(touch){
+    factor=Math.max(1,1/(zoom>0?zoom:1),screenWidth>0?width/screenWidth:1);
+    // Some mobile desktop-site browsers report a large virtual screen.
+    if(portrait&&width>=650&&(zoom<0.95||screenHeight/screenWidth>1.7))factor=Math.max(factor,width/440);
+    factor=Math.min(4,factor);
+  }
+  const visibleWidth=width/factor,visibleHeight=height/factor;
+  const layout=visibleWidth<=600&&(portrait||visibleHeight>=visibleWidth)?'phone':visibleWidth>visibleHeight&&visibleHeight<=640?'wide-short':'standard';
+  return {factor,layout,narrow:visibleWidth<355,visibleWidth,visibleHeight};
+}
+let controlScale=1;
+function updatePadLayout(){
+  const available=viewport.clientHeight/controlScale;
+  const threshold=pref.controlSize==='compact'?210:pref.controlSize==='normal'?270:310;
+  document.body.dataset.padLayout=available<220?'tiny':available<threshold?'short':'normal';
+}
+function syncControlLayout(){
+  const vv=window.visualViewport,z=vv?.scale||1;
+  const width=z<=1.05?(vv?.width||window.innerWidth):window.innerWidth;
+  const height=z<=1.05?(vv?.height||window.innerHeight):window.innerHeight;
+  const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+  const portrait=screen.orientation?.type?screen.orientation.type.startsWith('portrait'):screen.width<=screen.height;
+  const m=getControlMetrics({width,height,zoom:z,screenWidth:screen.width,screenHeight:screen.height,touch,portrait});
+  controlScale=m.factor;
+  document.documentElement.style.setProperty('--ui-scale',String(m.factor));
+  document.documentElement.style.setProperty('--visible-height',height+'px');
+  document.body.dataset.layout=m.layout;
+  document.body.dataset.narrow=String(m.narrow);
+  updatePadLayout();
+}
+let controlFrame=0;
+function queueControlLayout(){cancelAnimationFrame(controlFrame);controlFrame=requestAnimationFrame(()=>{syncControlLayout();if(!pad.hidden)placePad()})}
+window.addEventListener('resize',queueControlLayout,{passive:true});
+window.visualViewport?.addEventListener('resize',queueControlLayout,{passive:true});
+document.addEventListener('fullscreenchange',queueControlLayout);
+screen.orientation?.addEventListener?.('change',queueControlLayout);
+
+let resizeTimer;new ResizeObserver(()=>{updatePadLayout();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(ready)fit()},80)}).observe(viewport);
 function renderLibrary(){let lib=get('library',{}),items=$('filter').value==='saved'?Object.values(lib).map(withArchiveMetadata):archiveItems();let difficulty=$('difficulty').value;items=items.filter(p=>difficulty==='all'||(Number.isInteger(p.score)&&(difficulty==='easy'?p.score<300:difficulty==='medium'?p.score>=300&&p.score<800:p.score>=800)));const sort=$('archiveSort').value,byDate=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.updated||0)-(a.updated||0);items.sort((a,b)=>{if(sort==='date')return byDate(a,b);const sa=Number.isInteger(a.score),sb=Number.isInteger(b.score);if(sa!==sb)return sa?-1:1;return (sa?(sort==='low'?a.score-b.score:b.score-a.score):0)||byDate(a,b)});let root=$('archiveList');root.replaceChildren();$('archiveMore').hidden=items.length<=archiveLimit;if(!items.length){root.textContent='No puzzles match this filter.';return}const fragment=document.createDocumentFragment();for(let p of items.slice(0,archiveLimit)){let b=document.createElement('button');b.className='puzzleItem';let a=document.createElement('span');a.textContent=p.local?'Imported image':(p.date||'Puzzle #'+p.id);let sub=document.createElement('small');sub.textContent=p.local?'Local puzzle':`#${p.id}${Number.isInteger(p.score)?' · Score '+p.score:' · Score unavailable'}${p.estimated?' · date estimate':''}`;a.append(sub);let em=document.createElement('em');em.textContent=lib[p.id]?.solved?'Solved':lib[p.id]?.marked?'In progress':current?.id===p.id?'Open':'Play';b.append(a,em);b.onclick=()=>{$('archive').close();load(p)};fragment.append(b)}root.append(fragment)}
 function openArchive(){archiveLimit=120;renderLibrary();showArchiveStatus();$('dateInput').value=current?.date||localDate();$('dateInput').max=localDate();if(!$('archive').open)$('archive').showModal();refreshArchive()}
 $('archiveOpen').onclick=openArchive;for(const id of ['filter','difficulty','archiveSort'])$(id).onchange=()=>{archiveLimit=120;renderLibrary()};$('archiveMore').onclick=()=>{const scroll=$('archiveList').scrollTop;archiveLimit+=120;renderLibrary();$('archiveList').scrollTop=scroll};$('refreshArchive').onclick=()=>refreshArchive(true);function loadAndClose(p){$('archive').close();load(p)}$('today').onclick=()=>{let p=archiveItems().find(p=>p.date<=localDate());if(p)loadAndClose(p)};$('openDate').onclick=()=>{let s=$('dateInput').value,p=forDate(s);if(!p||s>localDate()){toast('Choose a valid date');return}loadAndClose(p)};$('openImport').onclick=()=>{let id=parseId($('importInput').value);if(!id){toast('Enter a puzzle number or original Sukano link');return}loadAndClose(info(id))};$('importInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('openImport').click()});$('fileImport').onchange=()=>{let f=$('fileImport').files[0];if(!f)return;if(f.size>15*1024*1024){toast('Please choose an image smaller than 15 MB');return}let reader=new FileReader();reader.onload=()=>{let im=new Image();im.onload=()=>{let cv=document.createElement('canvas'),s=Math.min(1,1200/Math.max(im.width,im.height));cv.width=im.width*s;cv.height=im.height*s;let c=cv.getContext('2d');c.fillStyle='white';c.fillRect(0,0,cv.width,cv.height);c.drawImage(im,0,0,cv.width,cv.height);let id='local-'+Date.now();if(!put('image:'+id,cv.toDataURL('image/jpeg',.91))){toast('Not enough local storage for this image');return}loadAndClose({id,local:true,date:localDate()})};im.onerror=()=>toast('Image could not be read');im.src=reader.result};reader.readAsDataURL(f);$('fileImport').value=''};
-function applyPrefs(){let size=['compact','normal','large'].includes(pref.controlSize)?pref.controlSize:'normal';document.body.dataset.controlSize=size;$('controlSize').value=size;if(!pad.hidden)placePad();document.body.classList.toggle('dark',pref.theme==='dark'||pref.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);$('tip').hidden=!pref.hint;$('theme').value=pref.theme;$('padStyle').value=pref.padStyle;$('autoClose').checked=pref.autoClose;$('hint').checked=pref.hint;$('swatches').querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',b.dataset.color===pref.color))}
+function applyPrefs(){let size=['compact','normal','large'].includes(pref.controlSize)?pref.controlSize:'large';document.body.dataset.controlSize=size;$('controlSize').value=size;syncControlLayout();if(!pad.hidden)placePad();document.body.classList.toggle('dark',pref.theme==='dark'||pref.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);$('tip').hidden=!pref.hint;$('theme').value=pref.theme;$('padStyle').value=pref.padStyle;$('autoClose').checked=pref.autoClose;$('hint').checked=pref.hint;$('swatches').querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',b.dataset.color===pref.color))}
 for(let color of palette){let b=document.createElement('button');b.style.background=color;b.dataset.color=color;b.setAttribute('aria-label','Number colour '+color);b.onclick=()=>{pref.color=color;put('prefs',pref);applyPrefs()};$('swatches').append(b)}function bindPref(id,key,fn=e=>e.target.value){$(id).addEventListener('input',e=>{pref[key]=fn(e);put('prefs',pref);applyPrefs()})}bindPref('theme','theme');bindPref('padStyle','padStyle');bindPref('controlSize','controlSize');bindPref('autoClose','autoClose',e=>e.target.checked);bindPref('hint','hint',e=>e.target.checked);matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyPrefs);applyPrefs();$('settingsOpen').onclick=()=>$('settings').showModal();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('clearAll').onclick=()=>{if(!current||!confirm('Erase all entries for this puzzle?'))return;let before=clone(state);state={strokes:[],cells:{}};checkpoint(before);$('settings').close();toast('Puzzle reset · Undo is available')};$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('Use Add to Home Screen for full-screen mode')}catch{toast('Full screen is unavailable in this browser')}$('settings').close()};
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.matches('input,textarea,select'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return}if(!$('findPanel').hidden){if(/^[1-9]$/.test(e.key)){setFind(+e.key);e.preventDefault()}else if(e.key==='Escape'){closeFind();e.preventDefault()}return}if(!selected||!['number','notes'].includes(mode))return;if(/^[1-9]$/.test(e.key)){enter(+e.key);e.preventDefault()}else if(['Backspace','Delete','0'].includes(e.key)){enter(0);e.preventDefault()}else if(e.key.startsWith('Arrow')){let d={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];if(d){selected={r:clamp(selected.r+d[0],0,8),c:clamp(selected.c+d[1],0,8)};showPad();render();e.preventDefault()}}});
 
