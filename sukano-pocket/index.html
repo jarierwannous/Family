@@ -313,7 +313,8 @@ function suggestCluesFromImage(im){let suggestions=clueImageSuggestions(im),coun
 function attemptClueImage(){if(!$('clueEditor').open)return;const token=++clueReadToken;const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(token!==clueReadToken||!$('clueEditor').open)return;try{suggestCluesFromImage(im)}catch{$('clueError').textContent='The clue image could not be read. You can import the original image instead.'}};im.onerror=()=>{if(token===clueReadToken&&$('clueEditor').open)$('clueError').textContent='The original website does not allow readable image access here. Download its print image and import it below, or enter the clues.'};im.src=paper.src}
 
 function stateKey(){return 'puzzle:'+current.id}function save(){if(!current)return;let ok=put(stateKey(),state);let lib=get('library',{});lib[current.id]={...current,updated:Date.now(),marked:state.strokes.length+Object.keys(state.cells).length,solved:savedResult()};let ok2=put('library',lib);put('last',current.id);$('saveStatus').textContent=ok&&ok2?'Saved on this device':'Storage unavailable · not saved'}
-function checkpoint(before){if(JSON.stringify(before)===JSON.stringify(state))return;history.push(before);if(history.length>60)history.shift();future=[];save();render();buttons()}
+const UNDO_LIMIT=500;
+function checkpoint(before){if(JSON.stringify(before)===JSON.stringify(state))return;history.push(before);if(history.length>UNDO_LIMIT)history.shift();future=[];save();render();buttons()}
 function buttons(){$('undo').disabled=!history.length;$('redo').disabled=!future.length;$('cleanup').disabled=!ready||!gridEnabled;$('findTool').disabled=!ready||!gridEnabled}
 function undo(){if(!history.length)return;future.push(clone(state));state=history.pop();save();render();buttons()}
 function redo(){if(!future.length)return;history.push(clone(state));state=future.pop();save();render();buttons()}
