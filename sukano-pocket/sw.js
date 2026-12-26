@@ -1,4 +1,4 @@
-// v1.6: cache answer checks for offline play and keep saved puzzle images.
+// v1.6.1 refreshes the offline app for 500-step undo. Keep saved puzzle images.
 const CACHE='sukano-pocket-v1.4';const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./puzzles.json','./checks.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sukano-pocket-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
